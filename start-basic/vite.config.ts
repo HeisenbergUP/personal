@@ -5,21 +5,15 @@ import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 import netlify from '@netlify/vite-plugin-tanstack-start'
 
-
 export default defineConfig({
-  server: {
-    port: 3000,
-  },
-  resolve: {
-    tsconfigPaths: true,
-  },
+  server: { port: 3000 },
+  resolve: { tsconfigPaths: true },
   plugins: [
     tailwindcss(),
-    tanstackStart({
-      srcDirectory: 'src',
-    }),
+    tanstackStart({ srcDirectory: 'src' }),
     viteReact(),
     nitro(),
-    netlify(),
+    // Netlify sets NETLIFY=true during builds; Vercel sets VERCEL=1
+    ...(process.env.NETLIFY ? [netlify()] : []),
   ],
 })
